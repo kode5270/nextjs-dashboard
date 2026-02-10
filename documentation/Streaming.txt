@@ -1,8 +1,46 @@
 Streaming a component
-So far, you're streaming a whole page. But you can also be more granular and stream specific components using React Suspense.
 
-Suspense allows you to defer rendering parts of your application until some condition is met (e.g. data is loaded). 
-You can wrap your dynamic components in Suspense. Then, pass it a fallback component to show while the dynamic component loads.
+    So far, you're streaming a whole page. But you can also be more granular and stream specific components using React Suspense.
 
-If you remember the slow data request, fetchRevenue(), this is the request that is slowing down the whole page. 
-Instead of blocking your whole page, you can use Suspense to stream only this component and immediately show the rest of the page's UI.
+    Suspense allows you to defer rendering parts of your application until some condition is met (e.g. data is loaded). 
+    You can wrap your dynamic components in Suspense. Then, pass it a fallback component to show while the dynamic component loads.
+
+    If you remember the slow data request, fetchRevenue(), this is the request that is slowing down the whole page. 
+    Instead of blocking your whole page, you can use Suspense to stream only this component and immediately show the rest of the page's UI.
+
+Grouping components
+    Great! You're almost there, now you need to wrap the <Card> components in Suspense. You can fetch data for each individual card, but this could lead to a popping effect as the cards load in, this can be visually jarring for the user.
+
+    So, how would you tackle this problem?
+
+    To create more of a staggered effect, you can group the cards using a wrapper component. This means the static <SideNav/> will be shown first, followed by the cards, etc.
+
+    In your page.tsx file:
+
+    Delete your <Card> components.
+    Delete the fetchCardData() function.
+    Import a new wrapper component called <CardWrapper />.
+    Import a new skeleton component called <CardsSkeleton />.
+    Wrap <CardWrapper /> in Suspense.
+    Deciding where to place your Suspense boundaries.
+
+Where you place your Suspense boundaries will depend on a few things:
+
+    How you want the user to experience the page as it streams.
+        What content you want to prioritize.
+        If the components rely on data fetching.
+        Take a look at your dashboard page, is there anything you would've done differently?
+
+    Don't worry. There isn't a right answer.
+
+        You could stream the whole page like we did with loading.tsx... 
+            but that may lead to a longer loading time if one of the components has a slow data fetch.
+        You could stream every component individually... but that may lead to UI popping into the screen as it becomes ready.
+        You could also create a staggered effect by streaming page sections. But you'll need to create wrapper components.
+        Where you place your suspense boundaries will vary depending on your application. 
+            In general, it's good practice to move your data fetches down to the components that need it, and then wrap those components in Suspense.
+            But there is nothing wrong with streaming the sections or the whole page if that's what your application needs.
+
+    Don't be afraid to experiment with Suspense and see what works best, 
+    it's a powerful API that can help you create more delightful user experiences.
+
