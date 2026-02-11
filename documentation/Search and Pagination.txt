@@ -1,0 +1,35 @@
+Why use URL search params?
+    As mentioned above, you'll be using URL search params to manage the search state. 
+    This pattern may be new if you're used to doing it with client side state.
+
+    There are a couple of benefits of implementing search with URL params:
+
+    Bookmarkable and shareable URLs  : Since the search parameters are in the URL, users can bookmark the current state of the application, including their search queries and filters, for future reference or sharing.
+    Server-side rendering            : URL parameters can be directly consumed on the server to render the initial state, making it easier to handle server rendering.
+    Analytics and tracking           : Having search queries and filters directly in the URL makes it easier to track user behavior without requiring additional client-side logic.
+
+Best practice: Debouncing
+
+    You're updating the URL on every keystroke, and therefore querying your database on every keystroke! This isn't a problem as our application is small, but imagine if your application had thousands of users, each sending a new request to your database on each keystroke.
+
+    Debouncing is a programming practice that limits the rate at which a function can fire. In our case, you only want to query the database when the user has stopped typing.
+
+    How Debouncing Works:
+
+        Trigger Event: When an event that should be debounced (like a keystroke in the search box) occurs, a timer starts.
+        Wait: If a new event occurs before the timer expires, the timer is reset.
+        Execution: If the timer reaches the end of its countdown, the debounced function is executed.
+    
+    You can implement debouncing in a few ways, including manually creating your own debounce function. To keep things simple, we'll use a library called use-debounce.
+
+
+Summary
+    Congratulations! You've just implemented search and pagination using URL search params and Next.js APIs.
+
+    To summarize, in this chapter:
+
+    You've handled search and pagination with URL search parameters instead of client state.
+    You've fetched data on the server.
+    You're using the useRouter router hook for smoother, client-side transitions.
+    These patterns are different from what you may be used to when working with client-side React, but hopefully, you now better understand the benefits of using URL search params and lifting this state to the server.
+
